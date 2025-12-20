@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $amount_collected = floatval($_POST['amount_collected'] ?? 0);
 
     require 'Autoloader.inc.php';
-    $borrower = new CollectionContr($loan_id, $week, $collection_date, $amount_collected, null, null);
+    $borrower = new Collectioncontr($loan_id, $week, $collection_date, $amount_collected, null, null);
     $borrower->InsertCollection();
     header("Location: ../index.php?error=none");
     exit();
