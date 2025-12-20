@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $collection_update = new Collectioncontr($loan_id, null, $collection_dates, $new_amount, $old_amount, $id);
     $collection_update->UpdateCollectionLoan();
 
-    header("Location: index.php?error=none");
+    header("Location: index.php?msg=success_update");
     exit;
 }
 
