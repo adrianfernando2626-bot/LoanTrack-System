@@ -9,7 +9,7 @@ function myAutoloader($className)
     $autoloaderDir = __DIR__;
 
     // Go up one level to the project root, then into classes folder
-    $classesPath = dirname($autoloaderDir) . '/classes/';
+    $classesPath = 'classes/';
     $fullPath = $classesPath . $className . $extension;
 
     if (!file_exists($fullPath)) {
