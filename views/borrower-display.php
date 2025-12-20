@@ -40,7 +40,7 @@
               </div>
             </div>
           </div>
-          <?php $disabled_button = '' ?>
+          <?php $disabled_button = ''; ?>
         <?php endforeach; ?>
       <?php endif; ?>
 
