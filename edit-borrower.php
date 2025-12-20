@@ -11,4 +11,5 @@ $borrower = new BorrowerContr(null, null, null, null, $id);
 
 $borrower_result = $borrower->getBorrower();
 
+
 require 'views/edit-borrower.view.php';
