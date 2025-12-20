@@ -2,7 +2,6 @@
 
 class Borrower extends Dbh
 {
-
     //  Setting Borrower
     protected function setBorrower($name)
     {

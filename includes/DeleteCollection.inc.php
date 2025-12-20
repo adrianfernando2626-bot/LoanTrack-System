@@ -2,9 +2,7 @@
 
 if (isset($_GET['id'])) {
     $collection_id = $_GET['id'];
-    include '../classes/Dbh.classes.php';
-    include '../classes/Collection.classes.php';
-    include '../classes/Collection.cltr.php';
+    require 'includes/Autoloader.inc.php';
     $collection = new CollectionContr(null, null, null, null, null, $collection_id);
 
     //Get data collection from db

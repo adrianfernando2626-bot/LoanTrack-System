@@ -1,9 +1,7 @@
 <?php
 // Prepare Data
 $id = $_GET['id'];
-include '../classes/Dbh.classes.php';
-include '../classes/Collection.classes.php';
-include '../classes/Collection.cltr.php';
+include '../includes/Autoloader.inc.php';
 $collection = new CollectionContr(null, null, null, null, null, $id);
 
 //Get data collection from db

@@ -2,7 +2,6 @@
 
 class BorrowerContr extends Borrower
 {
-
     // Properties / Fields 
     private $name;
     private $terms;

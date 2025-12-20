@@ -1,11 +1,10 @@
 <?php
+
 // Prepare Data
 $id = $_GET['id'];
 session_start();
 $_SESSION['id'] = $id;
-include '../classes/Dbh.classes.php';
-include '../classes/Borrower.classes.php';
-include '../classes/Borrower.cltr.php';
+require '../includes/Autoloader.inc.php';
 $borrower = new BorrowerContr(null, null, null, null, $id);
 
 // Update Loan and Borrower Table
@@ -20,7 +19,7 @@ $borrower_result = $borrower->getBorrower();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <title>Document</title>
+    <title>Edit Borrower</title>
 </head>
 
 <body class="bg-light">

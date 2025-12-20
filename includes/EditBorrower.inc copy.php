@@ -10,9 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 
     // Instantiate Borrower Class
-    include '../classes/Dbh.classes.php';
-    include '../classes/Borrower.classes.php';
-    include '../classes/Borrower.cltr.php';
+    require 'includes/Autoloader.inc.php';
     $borrower = new BorrowerContr($name, $original_amount, $terms, $loan_date, $id);
     $borrower->UpdateBorrowerLoans();
     header("Location: ../index.php?error=nonetoupdate");
