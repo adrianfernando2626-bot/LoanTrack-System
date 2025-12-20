@@ -37,6 +37,11 @@ class SweetAlert
                 'icon'  => 'warning',
                 'text'  => 'Username is already taken'
             ],
+            'success_update' => [
+                'title' => 'Update Successful',
+                'icon'  => 'success',
+                'text'  => 'Collection has been successfully updated'
+            ],
         ];
 
         return $map[$this->notificationMsg] ?? null;
