@@ -21,7 +21,7 @@
                         <label>Loan Date: <input type="date" name="loan_date" value="<?= $borrower_result['loan_date'] ?>" required /></label><br><br>
                         <label>Terms: <input type="number" name="terms" value="<?= htmlspecialchars($borrower_result['terms']) ?>" required /></label><br><br>
                         <button type="submit" class="btn btn-success">Update</button>
-                        <a href="../index.php" class="btn btn-secondary">Cancel</a>
+                        <a href="index.php" class="btn btn-secondary">Cancel</a>
                 </form>
             </div>
         </div>
