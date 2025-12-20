@@ -34,7 +34,7 @@
                 </p>
               </div>
               <div class="card-footer bg-white">
-                <button class="btn btn-sm btn-primary" onclick="window.location.href='views/EditBorrower.view.php?id=<?= $borrower['borrower_id'] ?>'" <?= $disabled_button ?>>Edit</button>
+                <button class="btn btn-sm btn-primary" onclick="window.location.href='edit-borrower.php?id=<?= $borrower['borrower_id'] ?>'" <?= $disabled_button ?>>Edit</button>
                 <a href="includes/DeleteBorrower.inc.php?id=<?= $borrower['borrower_id'] ?>" class="btn btn-sm btn-danger"
                   onclick="return confirm('Delete this borrower?')">Delete</a>
               </div>
