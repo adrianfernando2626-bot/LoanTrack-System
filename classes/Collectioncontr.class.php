@@ -73,6 +73,15 @@ class Collectioncontr extends Collection
     //Update Collection and Loan Balance if the Collection Amount was Updated
     public function UpdateCollectionLoan()
     {
+        if ($this->checkCollectedAmount() == false) {
+            header("Location: ../index.php?msg=weeklyamountexceeded");
+            exit;
+        }
+        if ($this->EmptyInputs() == false) {
+            //Check Empty Inputs
+            header("Location: ../index.php?msg=emptyinputs");
+            exit;
+        }
         if (
             !$this->updateCollection($this->collection_id, $this->collection_date, $this->amount_collected) ||
             !$this->CollectionUpdateLoanBalance($this->loan_id, $this->amount_collected, $this->old_amount_collected)
