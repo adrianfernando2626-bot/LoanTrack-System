@@ -1,6 +1,6 @@
 <?php
 require '../includes/Autoloader.inc.php';
-require 'editcollection.php';
+require '../editcollection.php';
 ?>
 <!-- Edit form -->
 <!DOCTYPE html>
