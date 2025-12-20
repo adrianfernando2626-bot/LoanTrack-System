@@ -1,6 +1,6 @@
 <?php
 
-class CollectionContr extends Collection
+class Collectioncontr extends Collection
 {
 
     // Properties / Fields 
