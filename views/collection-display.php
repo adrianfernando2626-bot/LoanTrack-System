@@ -44,7 +44,7 @@ foreach ($displayCollection as $col) {
                         <?php if (isset($week['amount_collected'])): ?>
                           ₱<?= number_format($week['amount_collected'], 2) ?>
                           <br>
-                          <a href="views/EditCollection.view.php?id=<?= $week['collection_id'] ?>" class="btn btn-sm btn-warning mt-1">Edit</a>
+                          <a href="edit-collection.php?id=<?= $week['collection_id'] ?>" class="btn btn-sm btn-warning mt-1">Edit</a>
                           <a href="includes/DeleteCollection.inc.php?id=<?= $week['collection_id'] ?>" class="btn btn-sm btn-danger mt-1" onclick="return confirm('Are you sure you want to delete this collection?')">Delete</a>
                         <?php else: ?>
                           —
