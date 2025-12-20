@@ -2,7 +2,7 @@
 // Prepare Data
 $id = $_GET['id'];
 include '../includes/Autoloader.inc.php';
-$collection = new CollectionContr(null, null, null, null, null, $id);
+$collection = new Collectioncontr(null, null, null, null, null, $id);
 
 //Get data collection from db
 $collection_print = $collection->getCollection();
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $loan_id = $collection_print['loan_id'];
 
     // Update collection
-    $collection_update = new CollectionContr($loan_id, null, $collection_dates, $new_amount, $old_amount, $id);
+    $collection_update = new Collectioncontr($loan_id, null, $collection_dates, $new_amount, $old_amount, $id);
     $collection_update->UpdateCollectionLoan();
 
     header("Location: ../index.php?error=none");
