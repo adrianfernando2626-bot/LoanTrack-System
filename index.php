@@ -1,7 +1,6 @@
 <?php
 require 'includes/Autoloader.inc.php';
 $displayclass = new DisplayData();
-
 //Get data collection from db
 $displayBorrowerLoans = $displayclass->displayBorrowerLoans();
 
@@ -10,14 +9,14 @@ $displayCollection = $displayclass->displayCollection();
 $disabled_button = null;
 
 
-require_once 'views/header.php';
+require_once 'views/partials/header.php';
 ?>
 
 <body class="bg-light">
 
   <div class="container py-5">
 
-    <?php require 'views/banner.php'; ?>
+    <?php require 'views/partials/banner.php'; ?>
 
     <div class="row justify-content-center g-5">
 

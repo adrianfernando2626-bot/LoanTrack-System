@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $loan_date = $_POST['loan_date'] ?? '';
     $original_amount = floatval($_POST['amount']);
     try {
-        require '../includes/Autoloader.inc.php';
+        require 'Autoloader.inc.php';
         $borrower = new BorrowerContr($name, $original_amount, $terms, $loan_date, null);
         $borrower->InsertBorrowerLoans();
     } catch (Exception $e) {

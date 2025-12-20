@@ -123,7 +123,7 @@ class Borrower extends Dbh
         }
     }
 
-    // Delete Borrower
+    // Delete  Loans
     protected function deleteLoan($borrower_id)
     {
         $stmt = $this->connect()->prepare(
@@ -131,7 +131,7 @@ class Borrower extends Dbh
         );
         return $stmt->execute([$borrower_id]);
     }
-
+    // Delete Borrower
     protected function deleteBorrower($borrower_id)
     {
         $stmt = $this->connect()->prepare(

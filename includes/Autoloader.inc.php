@@ -5,7 +5,7 @@ spl_autoload_register('myAutoloader');
 
 function myAutoloader($className)
 {
-    $path = '../classes/';
+    $path = 'classes/';
     $extension = '.class.php';
     $fullPath = $path . $className . $extension;
 
