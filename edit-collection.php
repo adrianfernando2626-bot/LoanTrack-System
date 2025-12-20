@@ -21,3 +21,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     header("Location: ../index.php?error=none");
     exit;
 }
+
+require 'views/edit-collection.view.php';
