@@ -1,5 +1,12 @@
 <?php
+require 'functions/functions.php';
 require 'includes/Autoloader.inc.php';
+
+use classes\SweetAlert\SweetAlert;
+use classes\Display\DisplayData;
+
+
+
 $displayclass = new DisplayData();
 //Get data collection from db
 $displayBorrowerLoans = $displayclass->displayBorrowerLoans();
@@ -34,6 +41,8 @@ require_once 'views/partials/header.php';
   <?php require 'views/collection-display.php'; ?>
 
   <?php
+
+
   $msg = $_GET['msg'] ?? null;
 
   $alert = new SweetAlert($msg);

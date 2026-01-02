@@ -1,5 +1,9 @@
 <?php
 
+namespace classes\Dbs;
+
+use PDO;
+
 class Dbh
 {
     //Db Connection

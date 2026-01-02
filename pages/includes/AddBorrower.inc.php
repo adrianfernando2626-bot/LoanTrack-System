@@ -1,5 +1,7 @@
 <?php
-var_dump(class_exists('BorrowerContr'));
+
+use classes\Borrowers\BorrowerContr;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Grabbing the Data
     $name = $_POST['name'] ?? '';
@@ -8,12 +10,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $original_amount = floatval($_POST['amount']);
     try {
         require 'Autoloader.inc.php';
-        $borrower = new BorrowerContr($name, $original_amount, $terms, $loan_date, null);
+        //Insert the borrower data
+        $borrower = new BorrowerContr(
+            name: $name,
+            original_amount: $original_amount,
+            terms: $terms,
+            loan_date: $loan_date
+        );
         $borrower->InsertBorrowerLoans();
     } catch (Exception $e) {
         echo "Error: " . $e->getMessage();
     }
-
 
     header("Location: ../index.php?error=none");
     exit();

@@ -14,7 +14,7 @@
         <div class="card mx-auto shadow" style="max-width: 500px;">
             <div class="card-body">
                 <h4 class="card-title mb-3">Edit Borrower</h4>
-                <form method="post" action="../includes/EditBorrower.inc.php">
+                <form method="post" action="includes/EditBorrower.inc.php">
                     <div class="mb-3">
                         <label>Name: <input type="text" name="name" value="<?= htmlspecialchars($borrower_result['name']) ?>" required /></label><br><br>
                         <label>Loan Amount: <input type="number" name="amount" value="<?= htmlspecialchars($borrower_result['loan_amount']) ?>" required /></label><br><br>

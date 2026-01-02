@@ -1,5 +1,10 @@
 <?php
 
+namespace classes\Borrowers;
+
+use classes\Dbs\Dbh;
+use DateTime;
+
 class Borrower extends Dbh
 {
     //  Setting Borrower

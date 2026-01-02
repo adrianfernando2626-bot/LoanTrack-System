@@ -1,5 +1,7 @@
 <?php
 
+namespace classes\SweetAlert;
+
 class SweetAlert
 {
     private $notificationMsg;
@@ -41,6 +43,16 @@ class SweetAlert
                 'title' => 'Update Successful',
                 'icon'  => 'success',
                 'text'  => 'Collection has been successfully updated'
+            ],
+            'delete_failed' => [
+                'title' => 'Delete Failed',
+                'icon'  => 'error',
+                'text'  => 'Error occurred while deleting'
+            ],
+            'nocollectionfound' => [
+                'title' => 'Collection Not Found',
+                'icon'  => 'error',
+                'text'  => 'No collection found with the provided ID'
             ],
         ];
 

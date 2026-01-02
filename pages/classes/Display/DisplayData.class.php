@@ -1,5 +1,9 @@
 <?php
 
+namespace classes\Display;
+
+use classes\Dbs\Dbh;
+
 class DisplayData extends Dbh
 {
 

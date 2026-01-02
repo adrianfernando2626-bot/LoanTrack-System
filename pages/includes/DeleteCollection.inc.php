@@ -1,9 +1,11 @@
 <?php
 
+use classes\Collections\CollectionContr;
+
 if (isset($_GET['id'])) {
     $collection_id = $_GET['id'];
     require 'includes/Autoloader.inc.php';
-    $collection = new Collectioncontr(null, null, null, null, null, $collection_id);
+    $collection = new Collectioncontr(collection_id: $collection_id);
 
     //Get data collection from db
     $collection_print = $collection->getCollection();
@@ -14,7 +16,11 @@ if (isset($_GET['id'])) {
         $amount = $collection_print['amount_collected'];
 
         // Delete collection
-        $collection_delete = new Collectioncontr($loan_id, null, null, null, $amount, $collection_id);
+        $collection_delete = new Collectioncontr(
+            loan_id: $loan_id,
+            old_amount_collected: $amount,
+            collection_id: $collection_id
+        );
         $collection_delete->deleteCollection();
         header("Location: ../index.php?error=nonetodelete");
         exit;

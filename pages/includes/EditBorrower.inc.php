@@ -1,4 +1,7 @@
 <?php
+
+use classes\Borrowers\BorrowerContr;
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Prepare Data
     session_start();
@@ -11,7 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Instantiate Borrower Class
     require 'Autoloader.inc.php';
-    $borrower = new BorrowerContr($name, $original_amount, $terms, $loan_date, $id);
+    $borrower = new BorrowerContr(
+        name: $name,
+        original_amount: $original_amount,
+        terms: $terms,
+        loan_date: $loan_date,
+        borrower_id: $id
+    );
     $borrower->UpdateBorrowerLoans();
     header("Location: ../index.php?error=nonetoupdate");
     exit();

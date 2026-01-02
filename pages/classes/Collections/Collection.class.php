@@ -1,5 +1,10 @@
 <?php
 
+namespace classes\Collections;
+
+use classes\Dbs\Dbh;
+
+
 class Collection extends Dbh
 {
     //  Setting Collection

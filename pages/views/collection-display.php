@@ -25,7 +25,6 @@ foreach ($displayCollection as $col) {
                   <tr>
                     <th>Week</th>
                     <th>Date Collected</th>
-
                     <th>Amount</th>
                   </tr>
                 </thead>

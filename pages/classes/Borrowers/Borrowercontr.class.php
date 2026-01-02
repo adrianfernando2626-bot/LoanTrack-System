@@ -1,5 +1,9 @@
 <?php
 
+namespace classes\Borrowers;
+
+use classes\Borrowers\Borrower;
+
 class BorrowerContr extends Borrower
 {
     // Properties / Fields 
@@ -10,8 +14,14 @@ class BorrowerContr extends Borrower
     private $borrower_id;
 
     // Constructor
-    public function __construct($name, $original_amount, $terms, $loan_date, $borrower_id)
-    {
+
+    public function __construct(
+        ?string $name = null,
+        ?float $original_amount = null,
+        ?float $terms = null,
+        ?string $loan_date = null,
+        ?int $borrower_id = null
+    ) {
         $this->name = $name;
         $this->terms = $terms;
         $this->loan_date = $loan_date;

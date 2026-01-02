@@ -1,5 +1,9 @@
 <?php
 
+namespace classes\Collections;
+
+use classes\Collections\Collection;
+
 class Collectioncontr extends Collection
 {
 
@@ -12,8 +16,14 @@ class Collectioncontr extends Collection
     private $collection_id;
 
     // Constructor
-    public function __construct($loan_id, $week, $collection_date, $amount_collected, $old_amount_collected, $collection_id)
-    {
+    public function __construct(
+        ?string $loan_id = null,
+        ?float $week = null,
+        ?float $collection_date = null,
+        ?string $amount_collected = null,
+        ?int $old_amount_collected = null,
+        ?int $collection_id = null
+    ) {
         $this->loan_id = $loan_id;
         $this->week = $week;
         $this->collection_date = $collection_date;
@@ -52,7 +62,7 @@ class Collectioncontr extends Collection
     {
         if ($this->checkCollectionId($this->collection_id) == false) {
             //Check Empty Inputs
-            header("Location: ../index.php?msg=nousertoid");
+            header("Location: index.php?msg=nocollectionfound");
             exit;
         }
         return $this->checkCollectionId($this->collection_id);
@@ -74,12 +84,7 @@ class Collectioncontr extends Collection
     public function UpdateCollectionLoan()
     {
         if ($this->checkCollectedAmount() == false) {
-            header("Location: ../index.php?msg=weeklyamountexceeded");
-            exit;
-        }
-        if ($this->EmptyInputs() == false) {
-            //Check Empty Inputs
-            header("Location: ../index.php?msg=emptyinputs");
+            header("Location: index.php?msg=weeklyamountexceeded");
             exit;
         }
         if (
@@ -87,7 +92,7 @@ class Collectioncontr extends Collection
             !$this->CollectionUpdateLoanBalance($this->loan_id, $this->amount_collected, $this->old_amount_collected)
         ) {
             //Update Failed
-            header("Location: ../index.php?msg=failed_update");
+            header("Location: index.php?msg=failed_update");
             exit;
         }
     }
@@ -98,7 +103,7 @@ class Collectioncontr extends Collection
             !$this->CollectionUpdateLoanBalance($this->loan_id, null, $this->old_amount_collected,) ||
             !$this->deleteCollectionObject($this->collection_id)
         ) {
-            header("Location: ../index.php?msg=failed_delete");
+            header("Location: index.php?msg=failed_delete");
             exit;
         }
     }
@@ -110,7 +115,7 @@ class Collectioncontr extends Collection
         $collected_amount = $this->checkLoanId($this->loan_id);
         $weekly_amount = $collected_amount['weekly_due_amount'];
 
-        if ($weekly_amount < abs($this->amount_collected)) {
+        if (trim($weekly_amount) < trim($this->amount_collected)) {
             return false;
         }
         return true;
