@@ -19,7 +19,7 @@ class Collectioncontr extends Collection
     public function __construct(
         ?string $loan_id = null,
         ?float $week = null,
-        ?float $collection_date = null,
+        ?string $collection_date = null,
         ?string $amount_collected = null,
         ?int $old_amount_collected = null,
         ?int $collection_id = null
